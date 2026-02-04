@@ -82,11 +82,12 @@
 &sor2 {
 	status = "okay";
 	nvidia,active-panel = <&sor2_hdmi_display>;
-	nvidia,hpd-gpio = <&tegra_main_gpio TEGRA194_MAIN_GPIO(M, 2) GPIO_ACTIVE_HIGH>;
+	nvidia,hpd-gpio = <&tegra_main_gpio TEGRA194_MAIN_GPIO(M, 2) GPIO_ACTIVE_LOW>;
 	nvidia,ddc-i2c-bus = <&dp_aux_ch2_i2c>;
 	avdd-io-hdmi-dp-supply = <&p2888_spmic_sd0>; /* 1v0 */
 	vdd-hdmi-dp-pll-supply = <&p2888_spmic_sd1>; /* 1v8 */
 	hdmi-supply = <&p2822_vdd_hdmi_5v0>; /* 5v0 */
+	/delete-property/ nvidia,dpaux;
 };
 
 &sor2_hdmi_display {
@@ -106,5 +107,9 @@
 };
 
 &tegra_cec {
+	status = "okay";
+};
+
+&dp_aux_ch2_i2c {
 	status = "okay";
 };
